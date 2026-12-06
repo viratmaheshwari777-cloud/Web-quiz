@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2ff;
+            text-align: center;
+            padding: 20px;
+        }
+        .quiz {
+            background: white;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+        h1 { color: #2457c5; }
+        button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #2457c5;
+            color: white;
+            font-size: 16px;
+        }
+        button:hover { background: #153b91; }
+        #result { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="quiz">
+    <h1>My Quiz Website</h1>
+    <h3 id="question">What is the capital of India?</h3>
+
+    <button onclick="check('Mumbai')">Mumbai</button>
+    <button onclick="check('New Delhi')">New Delhi</button>
+    <button onclick="check('Jaipur')">Jaipur</button>
+
+    <p id="result"></p>
+    <p>Score: <span id="score">0</span></p>
+</div>
+
+<script>
+let score = 0;
+
+function check(answer) {
+    if (answer === "New Delhi") {
+        score++;
+        document.getElementById("result").innerHTML =
+        "Correct Answer!";
+    } else {
+        document.getElementById("result").innerHTML =
+        "Wrong Answer! Try again.";
+    }
+
+    document.getElementById("score").innerHTML = score;
+}
+</script>
+
+</body>
+</html>
